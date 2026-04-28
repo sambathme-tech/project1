@@ -1,0 +1,61 @@
+/* Global design tokens */
+:root {
+    --font-primary: 'Outfit', sans-serif;
+    --color-primary: hsl(210, 60%, 55%);
+    --color-primary-dark: hsl(210, 60%, 45%);
+    --color-bg: hsl(0, 0%, 98%);
+    --color-bg-dark: hsl(0, 0%, 12%);
+    --color-card-bg: rgba(255,255,255,0.15);
+    --color-card-bg-dark: rgba(0,0,0,0.45);
+    --gap: 1.5rem;
+}
+
+/* Reset & base */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+    font-family: var(--font-primary);
+    background: var(--color-bg);
+    color: #222;
+    line-height: 1.6;
+    overflow-x:hidden;
+}
+
+/* Header */
+.site-header {display:flex; justify-content:space-between; align-items:center; padding: var(--gap); background: var(--color-primary); color:#fff;}
+.logo {font-weight:700; font-size:1.2rem;}
+.nav-menu ul {display:flex; gap: var(--gap); list-style:none;}
+.nav-menu a {color:#fff; text-decoration:none; font-weight:600; transition:color .3s;}
+.nav-menu a:hover {color:#ffd700;}
+.hamburger {display:none; font-size:1.8rem; cursor:pointer;}
+
+/* Hero */
+.hero {
+    height:80vh;
+    background:linear-gradient(to bottom right, var(--color-primary), var(--color-primary-dark)), url('C:/Users/student/.gemini/antigravity/brain/24b20dd1-6ace-431b-853d-1ffbcd457c24/hero_image_1777367995976.png') center/cover no-repeat;
+    display:flex; align-items:center; justify-content:center; color:#fff; text-align:center; position:relative; overflow:hidden;
+}
+.hero::after {content:""; position:absolute; inset:0; backdrop-filter:blur(4px);}
+.hero-content {position:relative; z-index:1;}
+.cta-btn {display:inline-block; margin-top:1rem; padding:.8rem 1.6rem; background:#fff; color:var(--color-primary); border-radius:0.4rem; text-decoration:none; font-weight:600; transition:transform .2s;}
+.cta-btn:hover {transform:scale(1.05);}
+
+/* Responsive */
+@media (max-width:768px) {
+    .nav-menu {display:none;}
+    .hamburger {display:block;}
+    .hero {height:60vh;}
+}
+
+/* Glassmorphism cards (example for sections) */
+.section-card {
+    background: var(--color-card-bg);
+    border-radius:1rem;
+    padding: var(--gap);
+    backdrop-filter: blur(10px);
+    transition:transform .3s;
+}
+.section-card:hover {transform:translateY(-5px);}
+
+/* Visibility animation */
+.section-card:not(.visible) {opacity:0; transform:translateY(20px); transition:opacity .6s, transform .6s;}
+.section-card.visible {opacity:1; transform:none;}
